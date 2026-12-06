@@ -12,7 +12,9 @@ user_prompt = st.text_input("Ask something about the event:")
 if st.button("Send") and user_prompt:
     with st.spinner("Thinking..."):
         response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=user_prompt,
+    model="gemini-3.6-flash",
+    contents=user_prompt,
+)
+
         )
         st.write(response.text)
